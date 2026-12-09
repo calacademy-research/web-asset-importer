@@ -70,8 +70,6 @@ def master_run():
 
     ip_replace('config_files/iz_config.py')
 
-    ip_replace('config_files/picbatch_config.py')
-
     ip_replace('config_files/botany_config.py')
 
 # running master function
