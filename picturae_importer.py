@@ -845,10 +845,6 @@ class PicturaeImporter(Importer):
         barcode_set = set(self.barcode_list)
         tax_importer = self.tax_importer
         self.new_taxa = tax_importer.new_taxa
-        # Check the spreadsheet parents used by this upload before writing any specimens.
-        selected = self.record_full["CatalogNumber"].isin(barcode_set)
-        for group in self.record_full.loc[selected, "Family"].unique():
-            tax_importer.group_id(group)
 
         for row in self.record_full.itertuples(index=True):
             if row.CatalogNumber not in barcode_set:

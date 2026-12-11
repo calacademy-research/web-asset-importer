@@ -4,16 +4,21 @@
 import socket
 import os
 import re
+import subprocess
+import ipaddress
 
+def ip_getter(interface="en0"):
+    """Get the current IPv4 address assigned to a Mac network interface."""
+    result = subprocess.run(
+        ["/usr/sbin/ipconfig", "getifaddr", interface],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
 
-def ip_getter():
-    """ip_getter:
-       gets a copy of the host machine's absolute ip address
-       returns:
-            ip_ad: a copy of the host machine's absolute ip address"""
-    hostname = socket.gethostname()
-    ip_ad = socket.gethostbyname(hostname)
-    print(ip_ad)
+    ip_ad = str(ipaddress.IPv4Address(result.stdout.strip()))
+
+    print(f"Current IP ({interface}): {ip_ad}")
     return ip_ad
 
 
